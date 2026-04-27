@@ -1,0 +1,146 @@
+/*Resete des styles par défaut pour s'assurer que les navigateurs n'affichent pas la page de manière uniforme*/
+*{
+    margin:0 ;/*Pour réintialiser les marges externes*/
+    padding: 0;/*Pour réintialiser les marges internes*/
+    font-family: Arial, Helvetica, sans-serif; /* Définir la police globale de la page*/
+    box-sizing: border-box;/*Permet de garder la taille des éléments corrects*/
+}
+/* === EN-TETE (HEADER) ===*/
+/*Conteneur de l'en-tête*/
+header {
+    background-color: black;
+    opacity: 0.8; /*Rend l'en-tête légèrement transparent*/
+    padding: 15px 5%; /*Ajoute l'espace intérieur (haut et bas: 15px, gauche et droite:5%*/
+}
+/*Structure du div: texte à gauche et menu à droite*/
+.nav-container{
+    display: flex;
+    justify-content: space-between; /*Place le logo à gauche et le menu à droite*/
+    align-items: center;
+    max-width: 1200; /*Permet de définir la largeur maximum d'un élément*/
+    margin: auto;/*Centre l'élément div par rapport au parent header*/
+}
+/*Style du logo Café Rose*/
+.logo{
+    color: pink;
+    font-size: 24px;
+    font-weight: bold;
+}
+.logo span{
+    color: white;
+}
+
+/*===== MENU DE NAVIGATION*/
+/*Style du menu */
+.nav-links{
+    list-style: none; /*Supprimer les puces devant les éléments de la liste*/
+    display: flex; /*Place les éléménts du menu sur une seule ligne*/
+}
+/*Espacement entre les éléments du menu*/
+.nav-links li{
+    margin-left: 20px;
+}
+.nav-links a{
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+/*===== IMAGE PRINCIPALE =====*/
+.hero img{
+    width: 100%; /*L'image prend toute la largeur de la page*/
+    height: auto; /*Ajuste automatiquement la hauteur de l'image*/
+    display: block;
+}
+/*==== SECTION AVEC FORMULAIRE ET VIDEO ======*/
+.content-section{
+    display: flex; /*Utlisation de flexbox pour aligner les éléments sur une seule ligne*/
+    justify-content: space-between;
+    align-items: center;
+    width: 90%; /*Réduit la largeur à 90% pour ne pas toucher les bordures*/
+    max-width: 1200px;
+    margin: 50px auto; /*L'espace en externe en haut et en bas de 50px et centrer horizontalement*/
+}
+/*====== FORMULAIRE D'INSCRIPTION=====*/
+.form-section{
+    width: 45%; /*Prend 45% de la largeur de l'élément père qui est la section*/
+    background-color: black;
+    opacity: 0.8;
+    color: white;
+    padding: 20px;
+}
+/*Style du titre du formulaire*/
+.form-section h2{
+    text-align: center;
+    margin-bottom: 20px;
+}
+/*Style des labels*/
+form label{
+    margin-top: 20px;
+    display: block;
+}
+/*Style des champs de saisie*/
+form input{
+    width: 100%; /*Champs qui prenent toute la largeur disponible*/
+    padding: 3px; /*Ajoute l'espace interieur*/
+    margin-top: 5px; /*Espace en haut de chaque champ*/
+    border-radius: 5px;/*Permet d'arrondir les coins*/
+    border:none; /*La valeur none permet d'enlever les bordures*/
+}
+/*Style du bouton*/
+button{
+    width: 100%; /*Le bouton prend toute la largeur du formulaire*/
+    padding: 6px;/*Ajoute de l'espace intérieur*/
+    margin-top: 15px; /*Espaxement au dessus du bouton*/
+    border: none; /*Enlève les bordures par défaut*/
+    background-color: pink;/*Couleur du bouton*/
+    font-size: 16px;/*On augmente la taille des écrits*/
+    font-style: italic;
+    font-weight: bold;
+}
+/*====== VIDEO====*/
+.vidéo-section{
+    width: 45%; /*Prend la moitié de la section*/
+}
+/*Style de la vidéo*/
+.vidéo-section video{
+    width: 100%; /*La vidéo prend toute la largeur de div*/
+    border-radius: 8px;/*Arrondi légèrement les coins de la vidéo*/
+}
+/*===== FOOTER =====*/
+footer{
+    background-color: black;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    opacity: 0.8;
+    margin-top: 50px;
+}
+/*===== RESPONSIVITE======*/
+
+/*Règle CSS appliquée aux écrans de taille inférieure à 768px(cela concerne les téléphones)*/
+@media(max-width:768px){
+    /*Nous allons ajuster le header:alignement en colonne*/
+    .nav-container{
+        flex-direction: column;/*Place les éléments du div de header les uns au dessus de autres */
+        text-align: center;
+    }
+    /*Affiche les éléments du menu en colonne*/
+    .nav-links{
+        flex-direction: column;/*Place les éléments du menu en colonne*/
+        margin-top: 10px; /*Un petit espace au dessus de chaque élément du menu*/
+    }
+    .nav-links li{
+        margin: 5px 0;
+    }
+    /*Section 2:Formulaire et vidéo en colonne*/
+    .content-section{
+        flex-direction: column;/*Pour mettre le formulaire et le vidéo en colonne 
+        car les pétits écrans ne peuvent pas supporter d'être aligné comme sur les grands écrans*/
+        align-items: center;
+    }
+    .form-section,.vidéo-section{
+        width: 100%; /*Ici le formulaire et la vidéo peuvent occuper toute la largeur des petits écrans*/
+        margin-bottom: 20px; 
+    }
+    /*Style du formulaire et vidéo*/
+}
